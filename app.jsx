@@ -39,10 +39,6 @@ function Topbar({ hash }) {
           ))}
         </nav>
         <div className="topbar-right">
-          <span className="status-pill">
-            <span className="status-dot"></span>
-            Available
-          </span>
         </div>
       </div>
     </header>

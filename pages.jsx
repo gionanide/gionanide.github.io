@@ -58,10 +58,10 @@ function SelectedWork() {
 
 function Capabilities() {
   const caps = [
-    { k: 'Medical imaging', v: 'Segmentation models for X-ray, histopathology, and EEG that survive contact with real clinical data.' },
-    { k: 'Clinical deployment', v: 'FDA-aligned validation pipelines, post-market monitoring, drift detection, retraining triggers.' },
-    { k: 'Applied research', v: 'Uncertainty estimation, region-aware risk triage, and the engineering around them.' },
-    { k: 'Stack', v: 'PyTorch, MONAI, TorchIO. Comfortable across research code, regulatory deliverables, and production systems.' },
+    { k: 'Medical imaging', v: 'Segmentation, classification, and clinical-grade ML — built to survive contact with real patient data and regulators.' },
+    { k: 'RAG & agentic AI', v: 'Retrieval-augmented and graph-based reasoning systems for legal, regulated, and document-heavy domains.' },
+    { k: 'Recommendation', v: 'Personalized prediction and ranking systems — coverage-aware, calibrated, and grounded in published research.' },
+    { k: 'From paper to product', v: 'Validation, monitoring, and the unglamorous engineering that turns a model into a working product.' },
   ];
   return (
     <section className="shell">
@@ -134,30 +134,33 @@ function AboutPage() {
           <div className="about-facts">
             <div className="fact"><span>Based</span><span>Thessaloniki, GR</span></div>
             <div className="fact"><span>PhD</span><span>Univ. of Ioannina</span></div>
-            <div className="fact"><span>Role</span><span>Lead AI · Ortho AI</span></div>
-            <div className="fact"><span>Stack</span><span>PyTorch, MONAI</span></div>
-            <div className="fact"><span>Open to</span><span>Collaboration</span></div>
+            <div className="fact"><span>Role</span><span>ML Researcher & Engineer</span></div>
           </div>
         </aside>
 
         <div className="about-body">
           <p className="lead">
-            I work on deep learning for medical image segmentation, with a focus on
-            methods that survive the trip from a paper to a clinical product.
+            I'm a machine-learning researcher and engineer. Most of my work
+            sits somewhere between a paper and a product.
           </p>
           <p>
-            At <strong>Ortho AI</strong>, I led the development of the X-ray segmentation models
-            powering an FDA 510(k)-cleared pre-operative templating system
-            (<a href={LINKS.fda} target="_blank" rel="noopener">K241696</a>),
-            plus the post-market monitoring around it. In parallel, my PhD at the
+            Lately that's meant medical imaging, retrieval-augmented and agentic
+            systems, and recommendation. I've worked on an FDA 510(k)-cleared
+            imaging product (<a href={LINKS.fda} target="_blank" rel="noopener">K241696</a>),
+            on graph-grounded RAG for legal text, and on coverage-aware
+            recommendation that ended up as a peer-reviewed paper. My PhD at the
             University of Ioannina is part of the EU-funded
-            <a href={LINKS.unica} target="_blank" rel="noopener"> UNiCA</a> consortium
-            on cancer treatment imaging.
+            <a href={LINKS.unica} target="_blank" rel="noopener"> UNiCA</a>
+            consortium on cancer treatment imaging.
           </p>
           <p>
-            Day-to-day stack: PyTorch, MONAI, TorchIO. Interests: uncertainty
-            estimation, region-aware risk triage, and the messy engineering side
-            of deploying segmentation models in real clinical environments.
+            What I find interesting: uncertainty, region-aware risk, graph-grounded
+            retrieval, and the unglamorous engineering of getting a model to behave
+            once it leaves the notebook. I'm drawn to problems where the easy
+            metric is misleading — where being right on average isn't the same as
+            being useful, and where the gap between "works on the test set" and
+            "works in front of a clinician, a lawyer, or an end user" is the
+            actual research question.
           </p>
 
           <div className="about-cv">
@@ -172,7 +175,7 @@ function AboutPage() {
               <span className="cv-d">Document intelligence + speech-based interview systems at scale.</span>
             </div>
             <div className="cv-row">
-              <span className="cv-y">2025 — now</span>
+              <span className="cv-y">2025 — 2026</span>
               <span className="cv-w"><strong>Co-founder</strong> · Grad2Sigma</span>
               <span className="cv-d">3D reconstruction software for knee surgery templating.</span>
             </div>
@@ -400,10 +403,7 @@ function NowPage() {
             </button>
           ))}
         </div>
-        <div className="now-stage" key={active}>
-          <div className="now-stage-bg">
-            <GenThumb seed={'now-' + items[active].k} kind={['flow','mesh','rings','stripes','grid'][active % 5]} />
-          </div>
+        <div className="now-stage now-stage-plain" key={active}>
           <div className="now-stage-fg">
             <span className="now-stage-w">{items[active].w}</span>
             <h2 className="now-stage-t">{items[active].t}</h2>
@@ -477,7 +477,7 @@ function ContactPage() {
           </div>
           <div className="contact-row">
             <span>Best for</span>
-            <span>Research collaborations · Medical imaging · Speaking · PhD discussions</span>
+            <span>Medical imaging · RAG & agentic systems · Recommendation · Research collaborations</span>
           </div>
           <div className="contact-row">
             <span>Affiliations</span>
