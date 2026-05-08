@@ -29,7 +29,7 @@ function Topbar({ hash }) {
       <div className="topbar-inner">
         <a href="#" className="brand">
           <span className="brand-mark"></span>
-          <span>Gionanide</span>
+          <span>Gionanidis</span>
         </a>
         <nav className="nav">
           {ROUTES.map(r => (
@@ -61,7 +61,7 @@ function Footer() {
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 80, paddingTop: 24, borderTop: '1px solid var(--rule)', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-3)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-          <span>© 2026 — Gionanide</span>
+          <span>© 2026 — Gionanidis</span>
           <span>Designed in Athens · Built with care</span>
           <span>v 2026.01</span>
         </div>
