@@ -27,7 +27,7 @@ function SelectedWork() {
   const items = [
     { id: 'graphrag', tag: '01 — NLP / Graph', title: 'GraphRAG for Greek tax law', year: '2025—', img: 'figures/graphrag.png' },
     { id: 'risk',     tag: '02 — Medical Imaging', title: 'Endpoint-aware risk triage for segmentation', year: 'In review', img: 'figures/risk-triage.jpg' },
-    { id: 'ortho',    tag: '03 — Clinical / FDA', title: 'X-ray segmentation for pre-op templating', year: '2023—', img: 'figures/orthoai-xray.jpg' },
+    { id: 'ortho',    tag: '03 — Clinical / FDA', title: 'X-ray segmentation for pre-op templating', year: '2023—', img: 'figures/xray-segmentation.png' },
   ];
   return (
     <section className="shell">
@@ -221,7 +221,7 @@ function ProjectsPage() {
       d: 'Co-founded venture developing 3D reconstruction software for pre-operative knee surgery planning. Combines deep-learning bone segmentation with reconstruction algorithms for per-patient implant templating.',
       meta: 'Grad2Sigma',
       tags: ['3D', 'Surgery', 'Co-founded'] },
-    { id: 'ortho', t: 'FDA-cleared X-ray segmentation for pre-op templating', y: '2023—', c: 'medical', img: 'figures/orthoai-xray.jpg',
+    { id: 'ortho', t: 'FDA-cleared X-ray segmentation for pre-op templating', y: '2023—', c: 'medical', img: 'figures/xray-segmentation.png',
       d: 'Lead the R&D of the segmentation models powering an automated radiological image-processing product for hip, spine, and knee templating. Cleared by the FDA under 510(k) K241696. Built the bootstrap-based statistical validation pipeline for regulatory reporting and the post-market monitoring stack for data drift and retraining triggers.',
       meta: 'Ortho AI',
       tags: ['FDA', 'X-ray', 'Production'] },
