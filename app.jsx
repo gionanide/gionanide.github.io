@@ -62,8 +62,6 @@ function Footer() {
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 80, paddingTop: 24, borderTop: '1px solid var(--rule)', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-3)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
           <span>© 2026 — Gionanidis</span>
-          <span>Designed in Athens · Built with care</span>
-          <span>v 2026.01</span>
         </div>
       </div>
     </footer>
