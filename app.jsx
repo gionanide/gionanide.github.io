@@ -55,9 +55,9 @@ function Footer() {
           </div>
           <div className="footer-links">
             <a href="#contact">Email →</a>
-            <a href="#">GitHub ↗</a>
-            <a href="#">Scholar ↗</a>
-            <a href="#">LinkedIn ↗</a>
+            <a href={window.LINKS.github} target="_blank" rel="noopener">GitHub ↗</a>
+            <a href={window.LINKS.scholar} target="_blank" rel="noopener">Scholar ↗</a>
+            <a href={window.LINKS.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 80, paddingTop: 24, borderTop: '1px solid var(--rule)', fontFamily: 'var(--mono)', fontSize: 11, color: 'var(--ink-3)', letterSpacing: '0.06em', textTransform: 'uppercase' }}>

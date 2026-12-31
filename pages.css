@@ -940,3 +940,10 @@
   .contact-card-fg { padding: 32px 24px; }
   .contact-row { grid-template-columns: 1fr; gap: 6px; }
 }
+
+@media (max-width: 600px) {
+  .caps-grid { grid-template-columns: 1fr; }
+  .cap { border-right: 0; }
+  .now-stage, .now-stage-plain { aspect-ratio: auto; height: auto; min-height: 0; }
+  .now-stage-fg, .now-stage-plain .now-stage-fg { position: static; padding: 32px 24px; }
+}

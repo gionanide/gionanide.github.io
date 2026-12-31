@@ -9,7 +9,10 @@ const LINKS = {
   fda: 'https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfpmn/pmn.cfm?ID=K241696',
   unica: 'https://www.unica-project.eu/',
   dicenet: 'https://ieeexplore.ieee.org/document/10182328',
+  qcgap: 'https://doi.org/10.1109/ACCESS.2026.3756184',
+  labels: 'https://doi.org/10.3390/diagnostics16233934',
 };
+window.LINKS = LINKS;
 
 /* ---------- HOME ---------- */
 function HomePage() {
@@ -58,10 +61,10 @@ function SelectedWork() {
 
 function Capabilities() {
   const caps = [
+    { k: 'Testing & validation', v: 'I test whether the measurements from medical imaging AI can be trusted, from the FDA filing to monitoring after release.' },
     { k: 'Medical imaging', v: 'Segmentation, classification, and clinical-grade ML — built to survive contact with real patient data and regulators.' },
     { k: 'RAG & agentic AI', v: 'Retrieval-augmented and graph-based reasoning systems for legal, regulated, and document-heavy domains.' },
     { k: 'Recommendation', v: 'Personalized prediction and ranking systems — coverage-aware, calibrated, and grounded in published research.' },
-    { k: 'From paper to product', v: 'Validation, monitoring, and the unglamorous engineering that turns a model into a working product.' },
   ];
   return (
     <section className="shell">
@@ -84,7 +87,9 @@ function Capabilities() {
 
 function NewsList() {
   const news = [
-    ['Apr 2026', 'Revising the endpoint-aware risk triage paper for submission to Medical Image Analysis.'],
+    ['Nov 2026', 'Label-change paper on right ventricular ejection fraction published in Diagnostics.', '#publications'],
+    ['Nov 2026', 'Quality-control transfer gap paper on cardiac MRI measurements published in IEEE Access.', '#publications'],
+    ['Oct 2026', 'Silent failures paper published in the STACOM proceedings, MICCAI 2026.', '#publications'],
     ['2025',     'Started PhD at the University of Ioannina, working on the EU-funded UNiCA cancer imaging consortium.'],
     ['2025',     'Joined Dialectica as a Data Scientist — document intelligence and speech-based interview systems at scale.'],
     ['2024',     'FDA 510(k) clearance granted for the Ortho AI templating product (K241696).'],
@@ -98,9 +103,9 @@ function NewsList() {
         <h2>Recent <em>milestones</em>.</h2>
       </div>
       <ul className="notes">
-        {news.map(([d, t], i) => (
+        {news.map(([d, t, href], i) => (
           <li key={i}>
-            <a href="#about">
+            <a href={href || '#about'}>
               <span className="notes-d">{d}</span>
               <span className="notes-t">{t}</span>
               <span className="notes-arr">→</span>
@@ -306,6 +311,20 @@ function ProjectsPage() {
 /* ---------- PUBLICATIONS ---------- */
 function PubsPage() {
   const pubs = [
+    { y: 2026, v: 'Diagnostics',
+      a: 'E. Gionanidis, A. T. Tzallas, N. Giannakeas, A. Miltiadous',
+      t: 'When Reference Labels Change: A Framework for Assessing Deep Learning Measurement of Right Ventricular Ejection Fraction',
+      tags: ['Cardiac MRI', 'Labels'],
+      link: LINKS.labels },
+    { y: 2026, v: 'IEEE Access',
+      a: 'E. Gionanidis, A. Miltiadous, M. G. Tsipouras, N. Giannakeas, L. G. Astrakas, A. T. Tzallas',
+      t: 'The Quality-Control Transfer Gap in Segmentation-Derived Cardiac Measurements: Exact Error Propagation and Selective Review Across Two Cohorts',
+      tags: ['Cardiac MRI', 'Quality control'],
+      link: LINKS.qcgap },
+    { y: 2026, v: 'STACOM · MICCAI',
+      a: 'E. Gionanidis, P. Vrachnos, A. Miltiadous, A. T. Tzallas',
+      t: 'Silent Failures of Right-Ventricular Ejection Fraction at High Segmentation Overlap: Evidence from Multi-Vendor Cardiac MRI',
+      tags: ['Cardiac MRI', 'Silent failures'] },
     { y: 2025, v: 'Journal of Personalized Medicine',
       a: 'K. Stefanou, C. Bellos, G. Stergios, K. Markoglou, K. D. Tzimourta, E. Gionanidis, A. T. Tzallas, M. G. Tsipouras, N. Giannakeas, A. Miltiadous',
       t: "A Novel CNN-Based Framework for Alzheimer's Disease Detection using EEG Spectrogram Representations",
@@ -335,7 +354,7 @@ function PubsPage() {
   return (
     <section className="shell pubs-wrap">
       <div className="about-head">
-        <div className="eyebrow">Publications — 2019 → 2025</div>
+        <div className="eyebrow">Publications — 2019 → 2026</div>
         <h1 className="about-title">
           Peer-reviewed <em>work</em><br/>
           across imaging, signal,<br/>
@@ -374,17 +393,15 @@ function PubsPage() {
 function NowPage() {
   const [active, setActive] = uS(0);
   const items = [
-    { w: 'This week', t: 'Revising', d: 'Endpoint-aware risk triage paper — preparing the Medical Image Analysis submission.', k: 'writing' },
-    { w: 'This month', t: 'PhD work', d: 'Pushing on the UNiCA imaging methodology — early experiments in cancer treatment imaging at the University of Ioannina.', k: 'research' },
-    { w: 'This quarter', t: 'Ortho AI', d: 'Maintaining the FDA-cleared templating product (K241696) — drift monitoring, retraining triggers, and the post-market loop.', k: 'building' },
-    { w: 'This year', t: 'Grad2Sigma', d: 'Building 3D reconstruction software for total knee arthroplasty templating with my co-founders.', k: 'startup' },
+    { w: 'This month', t: 'Writing', d: 'My next paper, on how to tell when a measurement from medical imaging AI is wrong.', k: 'writing' },
+    { w: 'This year', t: 'PhD work', d: 'Three papers published in 2026 on the reliability of cardiac MRI measurements, as part of my PhD at the University of Ioannina.', k: 'research' },
     { w: 'Always', t: 'Open to', d: 'Conversations with researchers, engineers, clinicians, founders. I read most cold emails.', k: 'open' },
   ];
 
   return (
     <section className="shell now-wrap">
       <div className="about-head">
-        <div className="eyebrow">/ Now — Updated April 2026</div>
+        <div className="eyebrow">/ Now — Updated December 2026</div>
         <h1 className="about-title">
           What I'm <em>doing</em><br/>
           right now.
@@ -409,7 +426,7 @@ function NowPage() {
             <h2 className="now-stage-t">{items[active].t}</h2>
             <p className="now-stage-d">{items[active].d}</p>
             <div className="now-stage-meta">
-              <span>April 2026</span>
+              <span>December 2026</span>
               <span>·</span>
               <span>Thessaloniki, GR</span>
             </div>
@@ -423,7 +440,9 @@ function NowPage() {
         </div>
         <ul className="now-feed-list">
           {[
-            ['Apr 2026', 'Revising the endpoint-aware risk triage paper for Medical Image Analysis.'],
+            ['Nov 2026', 'Label-change paper on right ventricular ejection fraction published in Diagnostics.'],
+            ['Nov 2026', 'Quality-control transfer gap paper on cardiac MRI measurements published in IEEE Access.'],
+            ['Oct 2026', 'Silent failures paper published in the STACOM proceedings, MICCAI 2026.'],
             ['2025',     'Started PhD at University of Ioannina · joined the EU-funded UNiCA consortium.'],
             ['2025',     'Joined Dialectica · document intelligence and speech-based interview systems at scale.'],
             ['2024',     'FDA 510(k) clearance granted for the Ortho AI templating product (K241696).'],

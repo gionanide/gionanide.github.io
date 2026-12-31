@@ -135,7 +135,7 @@ function Hero() {
         <div className="hero-foot">
           <div className="hero-foot-l">
             <div className="hero-name">Emmanouil Gionanidis</div>
-            <div className="hero-role">PhD Candidate · Lead AI Researcher & Engineer, Ortho AI</div>
+            <div className="hero-role">PhD Candidate · Testing and validation of medical imaging AI</div>
           </div>
           <div className="hero-foot-r">
             <a className="btn" href="#projects">
